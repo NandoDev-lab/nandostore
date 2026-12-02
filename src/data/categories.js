@@ -1,9 +1,9 @@
-// IDs compartilhados com `filterApps` e `item.type`; `all` é o filtro sem
-// restrição. O campo label serve como referência, enquanto Catalog traduz o
-// texto visível usando as chaves de idioma.
+// IDs de filtros de projetos (estágio de maturidade) e tipos legados.
+// Os rótulos visíveis são traduzidos pelo sistema de i18n em LanguageContext.jsx.
 export const categories = [
-  { id: 'all', label: 'Tudo' },
-  { id: 'app', label: 'Aplicativos' },
-  { id: 'game', label: 'Jogos' },
-  { id: 'ebook', label: 'E-books' },
+  { id: 'all', label: 'Todos' },
+  { id: 'published', label: 'Produtos publicados' },
+  { id: 'in-development', label: 'Em desenvolvimento' },
+  { id: 'prototype', label: 'Protótipos e experimentos' },
+  { id: 'demonstration', label: 'Projetos demonstrativos' },
 ]

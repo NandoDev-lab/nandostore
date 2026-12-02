@@ -1,10 +1,17 @@
-// Fonte de dados da página Sobre. `biography` é o texto original e
-// `biographyTranslations` usa os códigos de languages.js; a página recorre ao
-// original quando não encontra uma tradução para o idioma ativo.
-import ReactMarkdown from 'react-markdown';
-
+// Fonte de dados do profissional. `biography` é o texto original e
+// `biographyTranslations` usa os códigos de languages.js; as páginas recorrem
+// ao original quando não encontram tradução para o idioma ativo.
+// Todos os dados factuais abaixo são derivados diretamente da biografia fornecida.
 export const profile = {
   name: 'Fernando Saldanha',
+
+  // Metadados factuais extraídos exclusivamente da biografia do profissional.
+  education: [
+    { id: 'ads', labelKey: 'educationAds', statusKey: 'educationCompleted' },
+    { id: 'industrial-automation', labelKey: 'educationAutomation', statusKey: 'educationInProgress' },
+  ],
+
+  pillars: ['pillarSoftware', 'pillarAutomation', 'pillarAnalysis'],
 
   biography: `
 Sou profissional de tecnologia com formação em **Análise e Desenvolvimento de Sistemas (ADS)** e atualmente em formação técnica em **Automação Industrial**, construindo uma trajetória que combina desenvolvimento de software, automação de processos e análise de sistemas.
@@ -149,10 +156,11 @@ Mon parcours réunit **logiciel, automatisation et analyse** afin de transformer
 `,
   },
 
-  photo: '/images/foto pessoal.jpeg',
+  // Caminho relativo ./ garante funcionamento tanto na raiz quanto em subdiretórios (GitHub Pages).
+  photo: './images/foto pessoal.jpeg',
 
-  // Cada link usa { label, href }. Os rótulos também identificam os ícones em
-  // About.jsx; para e-mail, href deve usar o protocolo mailto:.
+  // Cada link usa { label, href }. Os rótulos também identificam os ícones;
+  // para e-mail, href deve usar o protocolo mailto:.
   socialLinks: [
     { label: 'GitHub', href: 'https://github.com/NandoDev-lab' },
     { label: 'WhatsApp', href: 'https://wa.me/5512996286354' },
@@ -162,4 +170,4 @@ Mon parcours réunit **logiciel, automatisation et analyse** afin de transformer
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dev-fernandosaldanha' },
     { label: 'E-mail', href: 'mailto:nandodeveloper1@gmail.com' },
   ],
-};
+}

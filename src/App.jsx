@@ -1,46 +1,46 @@
 import { useEffect, useState } from 'react'
 import { apps } from './data/apps'
 import { ebooks } from './data/ebooks'
+import { profile } from './data/profile'
+import { accountingAutomationProjects, githubWebsiteProjects } from './data/projects'
 import Header from './components/Header'
 import Home from './pages/Home'
 import Catalog from './pages/Catalog'
+import CaseStudy from './pages/CaseStudy'
 import Detail from './pages/Detail'
 import About from './pages/About'
 import SearchResults from './pages/SearchResults'
 import FeedbackModal from './components/FeedbackModal'
-import { allItems as getAllItems } from './utils/catalog'
+import { allItems as getAllItems, allProjects as getAllProjects } from './utils/catalog'
 import { LanguageProvider } from './i18n/LanguageContext.jsx'
 import { useLanguage } from './i18n/useLanguage'
 import './App.css'
 
-// App é o ponto de composição da aplicação. Estado global, tema e rota ficam
-// aqui; cada regra visual e página mora em seu próprio módulo.
-const catalogItems = getAllItems(apps, ebooks)
-// O banner só pode alternar entre e-books que realmente possuem capa.
+// App compõe o portfólio: estado global, tema, idioma e roteamento por hash
+// compatível com hospedagem estática (GitHub Pages).
+const portfolioProjects = getAllProjects(apps, accountingAutomationProjects, githubWebsiteProjects)
+const catalogItems = getAllItems(portfolioProjects, ebooks)
 const ebooksWithCovers = ebooks.filter((item) => item.cover)
 const bannerBookStorageKey = 'nandostore-banner-book'
 
-// O hash evita erro 404 ao recarregar páginas em hospedagem estática. O formato
-// /app/id e /ebook/id também torna cada detalhe compartilhável por URL.
 const readHash = () => window.location.hash.slice(2) || 'home'
 
 export default function App() {
-  return <LanguageProvider><AppContent /></LanguageProvider>
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
+  )
 }
 
-// Mantém efeitos globais e navegação no mesmo componente, enquanto as páginas
-// recebem somente os dados e callbacks necessários para renderizar seu conteúdo.
 function AppContent() {
   const { t } = useLanguage()
   const [theme, setTheme] = useState(() => localStorage.getItem('nandostore-theme') || 'light')
   const [query, setQuery] = useState('')
   const [route, setRoute] = useState(readHash)
   const [selected, setSelected] = useState(null)
-  // A última capa fica salva para que cada nova carga escolha a próxima, sem
-  // avançar durante uma simples navegação entre páginas.
   const [bannerBook] = useState(() => {
     if (!ebooksWithCovers.length) return null
-
     const previousBookId = localStorage.getItem(bannerBookStorageKey)
     const previousIndex = ebooksWithCovers.findIndex((item) => item.id === previousBookId)
     return ebooksWithCovers[(previousIndex + 1) % ebooksWithCovers.length]
@@ -49,8 +49,9 @@ function AppContent() {
   const [feedbackOpen, setFeedbackOpen] = useState(false)
   const [feedbackItem, setFeedbackItem] = useState(null)
 
-  // Cada valor usa uma chave própria para sobreviver a recargas sem misturar
-  // preferências de tema, idioma, contador ou estado do modal.
+  const githubLink = profile.socialLinks.find((link) => link.label === 'GitHub')?.href
+  const linkedinLink = profile.professionalLinks.find((link) => link.label === 'LinkedIn')?.href
+
   useEffect(() => {
     localStorage.setItem('nandostore-visits', String(visits))
   }, [visits])
@@ -60,46 +61,41 @@ function AppContent() {
   }, [bannerBook])
 
   useEffect(() => {
-    if (localStorage.getItem('nandostore-feedback-seen')) return undefined
-    const timer = window.setTimeout(() => {
-      setFeedbackOpen(true)
-      localStorage.setItem('nandostore-feedback-seen', 'true')
-    }, 3500)
-    return () => window.clearTimeout(timer)
-  }, [])
-
-  // Persistir o tema no navegador mantém a preferência entre visitas sem
-  // exigir backend ou conta de usuário.
-  useEffect(() => {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('nandostore-theme', theme)
   }, [theme])
 
-  // Toda mudança de hash passa por um único ponto, inclusive quando o usuário
-  // usa os botões voltar/avançar do navegador.
+  // Suporta rotas canônicas (#/project/:id, #/projects, #/ebook/:id, #/about)
+  // e preserva compatibilidade com links legados (#/app/:id, #/game/:id, #/apps).
   useEffect(() => {
     const handleHash = () => {
       const nextRoute = readHash()
       const [kind, id] = nextRoute.split('/')
       setRoute(nextRoute)
-      setSelected(kind === 'app' || kind === 'ebook' ? catalogItems.find((item) => item.id === id) || null : null)
+      if (kind === 'project' || kind === 'app' || kind === 'game') {
+        setSelected(portfolioProjects.find((item) => item.id === id) || null)
+      } else if (kind === 'ebook') {
+        setSelected(ebooks.find((item) => item.id === id) || null)
+      } else {
+        setSelected(null)
+      }
     }
     handleHash()
     window.addEventListener('hashchange', handleHash)
     return () => window.removeEventListener('hashchange', handleHash)
   }, [])
 
-  // Navegação de seção limpa a busca e a seleção atual para evitar estados
-  // antigos aparecendo depois que o usuário muda de área.
   const navigate = (next) => {
     setSelected(null)
     setQuery('')
     window.location.hash = `/${next}`
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const openItem = (item) => {
-    // O formato /tipo/id permite abrir e compartilhar diretamente um detalhe.
-    window.location.hash = `/${item.type}/${item.id}`
+    setQuery('')
+    const prefix = item.type === 'ebook' ? 'ebook' : 'project'
+    window.location.hash = `/${prefix}/${item.id}`
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -108,13 +104,83 @@ function AppContent() {
     setFeedbackOpen(true)
   }
 
-  const content = selected
-    ? <Detail item={selected} onBack={() => navigate('home')} onFeedback={() => openFeedback(selected)} />
-    : route === 'apps' ? <Catalog type="apps" apps={apps} ebooks={ebooks} onOpen={openItem} />
-      : route === 'ebooks' ? <Catalog type="ebooks" apps={apps} ebooks={ebooks} onOpen={openItem} />
-        : route === 'about' ? <About />
-          : query ? <main><SearchResults items={catalogItems} query={query} onOpen={openItem} /></main>
-            : <Home apps={apps} ebooks={ebooks} bannerBook={bannerBook} onOpen={openItem} onNavigate={navigate} />
+  let content
+  if (query.trim()) {
+    content = (
+      <main>
+        <SearchResults items={catalogItems} query={query} onOpen={openItem} />
+      </main>
+    )
+  } else if (selected) {
+    content =
+      selected.type === 'ebook' ? (
+        <Detail item={selected} onBack={() => navigate('ebooks')} onFeedback={() => openFeedback(selected)} />
+      ) : (
+        <CaseStudy
+          item={selected}
+          projects={portfolioProjects}
+          onBack={() => navigate('projects')}
+          onOpen={openItem}
+          onFeedback={() => openFeedback(selected)}
+        />
+      )
+  } else if (route === 'projects' || route === 'apps') {
+    content = <Catalog type="projects" apps={portfolioProjects} ebooks={ebooks} onOpen={openItem} />
+  } else if (route === 'ebooks') {
+    content = <Catalog type="ebooks" apps={portfolioProjects} ebooks={ebooks} onOpen={openItem} />
+  } else if (route === 'about') {
+    content = <About onNavigate={navigate} />
+  } else {
+    content = (
+      <Home
+        projects={portfolioProjects}
+        ebooks={ebooks}
+        bannerBook={bannerBook}
+        onOpen={openItem}
+        onNavigate={navigate}
+      />
+    )
+  }
 
-  return <div className="app-shell"><Header query={query} setQuery={setQuery} theme={theme} setTheme={setTheme} onNavigate={navigate} />{content}<footer><span>© {new Date().getFullYear()} NandoStore</span><span>{t('footer')}</span><span className="visit-counter">{t('visits')}: {visits}</span><button onClick={() => openFeedback()}>{t('share')} ↗</button><button onClick={() => navigate('about')}>{t('aboutPortal')} ↗</button></footer><FeedbackModal item={feedbackItem} open={feedbackOpen} onClose={() => setFeedbackOpen(false)} /></div>
+  return (
+    <div className="app-shell">
+      <Header
+        query={query}
+        setQuery={setQuery}
+        theme={theme}
+        setTheme={setTheme}
+        route={route}
+        onNavigate={navigate}
+      />
+      {content}
+      <footer className="site-footer">
+        <div className="footer-brand">
+          <strong>© {new Date().getFullYear()} NandoStore</strong>
+          <span>{t('footer')}</span>
+        </div>
+        <div className="footer-links">
+          {githubLink && (
+            <a href={githubLink} target="_blank" rel="noreferrer">
+              GitHub ↗
+            </a>
+          )}
+          {linkedinLink && (
+            <a href={linkedinLink} target="_blank" rel="noreferrer">
+              LinkedIn ↗
+            </a>
+          )}
+          <button type="button" onClick={() => navigate('about')}>
+            {t('aboutPortal')} ↗
+          </button>
+          <button type="button" onClick={() => openFeedback()}>
+            {t('share')} ↗
+          </button>
+          <span className="visit-counter">
+            {t('visits')}: {visits}
+          </span>
+        </div>
+      </footer>
+      <FeedbackModal item={feedbackItem} open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
+    </div>
+  )
 }

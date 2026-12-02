@@ -1,6 +1,6 @@
 # Guia técnico do NandoStore
 
-Este documento descreve a estrutura e os fluxos do código do NandoStore. O projeto é um catálogo estático feito com React e Vite: não possui API, banco de dados, autenticação ou área administrativa. O conteúdo publicado é mantido nos módulos de dados em `src/data/`.
+Este documento descreve a estrutura e os fluxos do código do NandoStore. O projeto é um portfólio estático de desenvolvimento de software, análise de sistemas e inovação tecnológica feito com React 19 e Vite: não possui API, banco de dados, autenticação ou área administrativa. Todo o conteúdo de projetos, estudos de caso, competências, perfil e e-books é orientado a dados em `src/data/`.
 
 ## Visão geral
 
@@ -12,7 +12,7 @@ index.html
     └── LanguageProvider
         └── App (src/App.jsx)
             ├── Header
-            ├── Home, Catalog, Detail, About ou SearchResults
+            ├── Home, Catalog, CaseStudy, Detail, About ou SearchResults
             ├── FeedbackModal
             └── footer
 ```
@@ -36,16 +36,17 @@ index.html
 | `src/components/LinkButton.jsx` | Link externo estilizado; não renderiza elemento quando o destino está vazio. |
 | `src/components/ProjectShowcase.jsx` | Exibição de projetos técnicos e estado vazio para listas sem demonstrações. |
 | `src/components/FeedbackModal.jsx` | Modal de compartilhamento e avaliação, com Web Share API e fallback para copiar URL. |
-| `src/pages/Home.jsx` | Página inicial; separa apps e e-books nos destaques e recentes e mostra projetos. |
-| `src/pages/Catalog.jsx` | Catálogo de apps/jogos com filtro local ou catálogo de e-books. |
-| `src/pages/Detail.jsx` | Detalhe de app, jogo ou e-book, incluindo metadados e ações disponíveis. |
-| `src/pages/SearchResults.jsx` | Pesquisa global e apresentação dos resultados usando os cards existentes. |
-| `src/pages/About.jsx` | Perfil, biografia localizada, foto e links de contato com ícones. |
-| `src/data/apps.js` | Registros de aplicativos e jogos. |
+| `src/pages/Home.jsx` | Página inicial estruturada em Hero, Processo (7 etapas), Projetos em destaque com filtro por estágio, Competências (10 áreas), Sobre o profissional, Publicações e Contato. |
+| `src/pages/Catalog.jsx` | Portfólio completo de projetos com filtro por estágio (`published`, `in-development`, `prototype`, `demonstration`) ou catálogo de e-books. |
+| `src/pages/CaseStudy.jsx` | Página individual de Estudo de Caso com 8 seções estruturadas, índice lateral, galeria com lightbox e suporte a vídeos demonstrativos. |
+| `src/pages/Detail.jsx` | Página de detalhes de publicações (e-books), incluindo metadados e links de acesso/compra. |
+| `src/pages/SearchResults.jsx` | Pesquisa global abrangendo projetos, estudos de caso, tecnologias e e-books (incluindo títulos traduzidos). |
+| `src/pages/About.jsx` | Perfil profissional de Fernando Saldanha, formação, biografia localizada, foto e links verificados. |
+| `src/data/apps.js` | Registros de produtos e projetos com `stage`, `technologies`, resumos de problema/solução e objeto completo `caseStudy`. |
 | `src/data/ebooks.js` | Registros de e-books, traduções de títulos e destinos de venda. |
-| `src/data/profile.js` | Biografia, versões por idioma, foto e redes/contatos do perfil. |
-| `src/data/categories.js` | Opções disponíveis no filtro de apps e jogos. |
-| `src/data/projects.js` | Listas de automações contábeis e sites demonstráveis. |
+| `src/data/profile.js` | Biografia, traduções, formação, foto e redes/contatos do perfil. |
+| `src/data/categories.js` | Estágios usados nos filtros de projetos. |
+| `src/data/projects.js` | Estágios (`projectStages`), 7 etapas do processo (`developmentProcess`), 10 áreas de competência (`competencyAreas`) e listas de automações/projetos web demonstráveis. |
 | `src/i18n/languageContext.js` | Instância do contexto compartilhado de idioma. |
 | `src/i18n/LanguageContext.jsx` | Provider, dicionários, persistência do idioma e função de tradução. |
 | `src/i18n/useLanguage.js` | Hook de acesso ao idioma e às traduções. |

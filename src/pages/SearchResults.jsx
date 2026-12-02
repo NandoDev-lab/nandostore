@@ -4,10 +4,46 @@ import Section from '../components/Section'
 import { searchItems } from '../utils/catalog'
 import { useLanguage } from '../i18n/useLanguage.js'
 
-// Recebe a lista já carregada pelo App. A busca e a normalização ficam em
-// catalog.js, incluindo os títulos traduzidos dos e-books.
+// Pesquisa global unificando projetos (incluindo campos de estudo de caso e
+// tecnologias) e publicações (e-books com títulos traduzidos).
 export default function SearchResults({ items, query, onOpen }) {
   const { t } = useLanguage()
   const results = searchItems(items, query)
-  return <Section title={`${t('resultsFor')} “${query}”`} kicker={t('searchLabel')}><div className="product-grid">{results.length ? results.map((item) => item.type === 'ebook' ? <EbookCard key={item.id} item={item} onOpen={onOpen} /> : <ProductCard key={item.id} item={item} onOpen={onOpen} />) : <div className="empty-state"><span>⌕</span><h3>{t('nothing')}</h3><p>{t('tryAnother')}</p></div>}</div></Section>
+  const projectResults = results.filter((item) => item.type !== 'ebook')
+  const ebookResults = results.filter((item) => item.type === 'ebook')
+
+  return (
+    <Section title={`${t('resultsFor')} “${query}”`} kicker={t('searchLabel')}>
+      {results.length > 0 ? (
+        <div className="search-results-groups">
+          {projectResults.length > 0 && (
+            <div className="home-catalog-group">
+              <h3>{t('projectsNav')}</h3>
+              <div className="case-study-grid">
+                {projectResults.map((item) => (
+                  <ProductCard key={item.id} item={item} onOpen={onOpen} />
+                ))}
+              </div>
+            </div>
+          )}
+          {ebookResults.length > 0 && (
+            <div className="home-catalog-group">
+              <h3>{t('ebooks')}</h3>
+              <div className="product-grid">
+                {ebookResults.map((item) => (
+                  <EbookCard key={item.id} item={item} onOpen={onOpen} />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="empty-state">
+          <span>⌕</span>
+          <h3>{t('nothing')}</h3>
+          <p>{t('tryAnother')}</p>
+        </div>
+      )}
+    </Section>
+  )
 }

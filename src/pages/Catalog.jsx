@@ -1,15 +1,64 @@
 import { useState } from 'react'
-import { categories } from '../data/categories'
-import { filterApps } from '../utils/catalog'
+import { projectStages } from '../data/projects'
+import { filterApps, sortByRecent } from '../utils/catalog'
 import EbookCard from '../components/EbookCard'
 import ProductCard from '../components/ProductCard'
 import { useLanguage } from '../i18n/useLanguage.js'
 
-// `type` seleciona o catálogo de e-books ou o de apps/jogos. O filtro fica local
-// à página; os componentes de card continuam compartilhados com a Home.
+// `type` seleciona o catálogo de publicações (ebooks) ou o portfólio completo
+// de projetos (com filtro por estágio: publicados, em desenvolvimento, protótipos e demonstrações).
 export default function Catalog({ type, apps, ebooks, onOpen }) {
   const { t } = useLanguage()
   const [filter, setFilter] = useState('all')
-  const list = type === 'ebooks' ? ebooks : filterApps(apps, filter)
-  return <main className="catalog-page"><div className="page-intro"><span className="eyebrow">{type === 'ebooks' ? t('readings') : t('projects')}</span><h1>{type === 'ebooks' ? t('ebooks') : `${t('apps')} ${t('connector')} ${t('game').toLowerCase()}`}</h1><p>{type === 'ebooks' ? t('readingDescription') : t('projectDescription')}</p></div>{type !== 'ebooks' && <div className="filter-row">{categories.map((category) => <button className={filter === category.id ? 'filter active' : 'filter'} key={category.id} onClick={() => setFilter(category.id)}>{category.id === 'all' ? t('all') : category.id === 'app' ? t('apps') : category.id === 'game' ? t('game') : t('ebooks')}</button>)}</div>}<div className="product-grid catalog-grid">{list.map((item) => type === 'ebooks' ? <EbookCard key={item.id} item={item} onOpen={onOpen} /> : <ProductCard key={item.id} item={item} onOpen={onOpen} />)}</div></main>
+  const isEbooks = type === 'ebooks'
+  const orderedProjects = sortByRecent(apps)
+  const list = isEbooks ? ebooks : filterApps(orderedProjects, filter)
+
+  return (
+    <main className="catalog-page">
+      <div className="page-intro">
+        <span className="eyebrow">{isEbooks ? t('readings') : t('projects')}</span>
+        <h1>{isEbooks ? t('ebooks') : t('projectsNav')}</h1>
+        <p>{isEbooks ? t('readingDescription') : t('projectDescription')}</p>
+      </div>
+
+      {!isEbooks && (
+        <div className="filter-row" role="tablist" aria-label={t('projects')}>
+          {projectStages.map((stage) => {
+            const count = filterApps(orderedProjects, stage.id).length
+            return (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={filter === stage.id}
+                className={filter === stage.id ? 'filter active' : 'filter'}
+                key={stage.id}
+                onClick={() => setFilter(stage.id)}
+              >
+                <span>{t(stage.translationKey)}</span>
+                <span className="filter-count">{count}</span>
+              </button>
+            )
+          })}
+        </div>
+      )}
+
+      {list.length > 0 ? (
+        <div className={isEbooks ? 'product-grid catalog-grid' : 'case-study-grid catalog-grid'}>
+          {list.map((item) =>
+            isEbooks ? (
+              <EbookCard key={item.id} item={item} onOpen={onOpen} />
+            ) : (
+              <ProductCard key={item.id} item={item} onOpen={onOpen} />
+            ),
+          )}
+        </div>
+      ) : (
+        <div className="empty-stage-box catalog-empty">
+          <strong>{t('noProjectsInStage')}</strong>
+          <p>{t('noProjectsInStageHint')}</p>
+        </div>
+      )}
+    </main>
+  )
 }

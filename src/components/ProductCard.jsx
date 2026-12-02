@@ -1,31 +1,96 @@
+import { FaArrowRight, FaGithub, FaGooglePlay } from 'react-icons/fa'
 import MediaPlaceholder from './MediaPlaceholder'
 import { useLanguage } from '../i18n/useLanguage.js'
+import { getProjectStage, getStageLabelKey } from '../utils/catalog'
 
-// Card compartilhado por aplicativos e jogos. O callback onOpen mantém a
-// navegação fora do componente, facilitando reutilização e testes.
+// Card de projeto orientado a estudo de caso: evidencia identidade visual,
+// situação atual, problema motivador, solução desenvolvida, tecnologias
+// principais e acesso direto ao estudo de caso completo.
 export default function ProductCard({ item, onOpen }) {
   const { t } = useLanguage()
-  // A descrição completa alimenta a prévia quando cadastrada; o resumo é usado
-  // como fallback. O limite reduz quebra de altura entre cards da mesma grade.
-  const fullDescription = item.fullDescription || item.description
-  const description = fullDescription || t('pendingDescription')
-  const shouldContinueReading = Boolean(fullDescription) && fullDescription.length > 90
-  const descriptionExcerpt = shouldContinueReading
-    ? `${fullDescription.slice(0, 90).replace(/\s+\S*$/, '').trimEnd()}…`
-    : description
+  const stage = getProjectStage(item)
+  const stageLabel = t(getStageLabelKey(stage))
+  const technologies = (item.technologies || []).slice(0, 4)
+  const problemText = item.problemSummary || ''
+  const solutionText = item.solutionSummary || item.description || ''
+  const repoUrl = item.github || item.repository
 
-  return <article className="product-card">
-    {item.status === 'Em construção' && <div className="construction-banner">{t('statusBuilding')}</div>}
-    <MediaPlaceholder item={item} />
-    <div className="product-copy">
-      <span className="eyebrow">{item.type === 'game' ? t('game') : t('app')}</span>
-      <h3>{item.name}</h3>
-      <p className="product-description">
-        <span className="description-excerpt">{descriptionExcerpt}</span>
-        {shouldContinueReading && <button className="continue-reading" onClick={() => onOpen(item)}>{t('continueReading')}</button>}
-      </p>
-      <div className="card-meta"><span>{item.category || t('pendingCategory')}</span><span>{item.platform || t('pending')}</span></div>
-      <div className="card-actions"><button className="text-button" onClick={() => onOpen(item)}>{t('details')} <span aria-hidden="true">↗</span></button>{item.googlePlay && <a className="text-button" href={item.googlePlay} target="_blank" rel="noreferrer">Google Play <span aria-hidden="true">↗</span></a>}</div>
-    </div>
-  </article>
+  return (
+    <article className="project-card">
+      <div className="project-card-header">
+        <div className="project-card-media" onClick={() => onOpen(item)} role="presentation">
+          <MediaPlaceholder item={item} label={item.name} />
+        </div>
+
+        <div className="project-card-title-group">
+          <div className="project-card-badges">
+            <span className={`stage-badge stage-${stage}`}>{stageLabel}</span>
+            {item.platform && <span className="meta-pill">{item.platform}</span>}
+          </div>
+          <h3>
+            <button type="button" className="card-title-link" onClick={() => onOpen(item)}>
+              {item.name}
+            </button>
+          </h3>
+          {item.category && <span className="project-card-category">{item.category}</span>}
+        </div>
+      </div>
+
+      <div className="project-card-body">
+        <div className="case-snippet">
+          <span className="snippet-label">{t('labelProblem')}</span>
+          <p className={problemText ? undefined : 'snippet-pending'}>{problemText || t('problemPending')}</p>
+        </div>
+
+        <div className="case-snippet">
+          <span className="snippet-label">{t('labelSolution')}</span>
+          <p className={solutionText ? undefined : 'snippet-pending'}>{solutionText || t('solutionPending')}</p>
+        </div>
+
+        {technologies.length > 0 && (
+          <div className="tech-chips" aria-label={t('labelTechnologies')}>
+            {technologies.map((tech) => (
+              <span className="tech-chip" key={tech}>
+                {tech}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="project-card-footer">
+        <button type="button" className="button primary card-cta" onClick={() => onOpen(item)}>
+          <span>{t('knowProject')}</span>
+          <FaArrowRight aria-hidden="true" />
+        </button>
+
+        <div className="project-card-links">
+          {item.googlePlay && (
+            <a
+              className="icon-link"
+              href={item.googlePlay}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${item.name} — Google Play`}
+              title="Google Play"
+            >
+              <FaGooglePlay aria-hidden="true" />
+            </a>
+          )}
+          {repoUrl && (
+            <a
+              className="icon-link"
+              href={repoUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${item.name} — GitHub`}
+              title="GitHub"
+            >
+              <FaGithub aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  )
 }
