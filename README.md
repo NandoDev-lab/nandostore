@@ -37,7 +37,34 @@ npm run preview
 4. Faça push das alterações. O workflow `.github/workflows/deploy.yml` instala as dependências, gera `dist` e publica automaticamente.
 5. Em um repositório de projeto, o endereço será `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
 
-O Vite usa `base: './'` e a navegação usa hash (`#/apps`, `#/ebooks`), então os links e recarregamentos são compatíveis com hospedagem estática.
+O Vite usa `base: './'` e a navegação usa hash (`#/projects`, `#/ebooks`), então os links e recarregamentos são compatíveis com hospedagem estática.
+
+## Publicação na InfinityFree (hospedagem gratuita Apache)
+
+O mesmo projeto gera um pacote estático pronto para subir na pasta `htdocs/` da InfinityFree (sem precisar de Node.js no servidor):
+
+1. Gere o pacote dedicado:
+
+```bash
+npm run build:infinityfree
+```
+
+Para usar o seu endereço da InfinityFree nas metatags `canonical`, `og:url` e `og:image`, informe `SITE_URL` antes do comando (no PowerShell):
+
+```powershell
+$env:SITE_URL="https://seu-subdominio.infinityfreeapp.com/"
+npm run build:infinityfree
+```
+
+> **Dica para pré-visualização social na InfinityFree:** subdomínios gratuitos da InfinityFree aplicam uma verificação anti-bot via JavaScript que pode bloquear os robôs do Facebook/WhatsApp ao tentar ler `og:image`. Se quiser manter o card social funcionando mesmo em subdomínio gratuito, defina `OG_IMAGE_URL` apontando para a imagem hospedada no GitHub Pages:
+>
+> ```powershell
+> $env:SITE_URL="https://seu-subdominio.infinityfreeapp.com/"
+> $env:OG_IMAGE_URL="https://nandodev-lab.github.io/nandostore/images/nandostore-social.png"
+> npm run build:infinityfree
+> ```
+
+2. Envie **todo o conteúdo** gerado dentro de `dist-infinityfree/` (incluindo o arquivo oculto `.htaccess`, `index.html`, `assets/` e `images/`) para a pasta `htdocs/` via FileZilla (FTP) ou Gerenciador de Arquivos da InfinityFree.
 
 ## Onde cadastrar conteúdo
 

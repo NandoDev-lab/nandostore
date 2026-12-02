@@ -156,8 +156,8 @@ Mon parcours réunit **logiciel, automatisation et analyse** afin de transformer
 `,
   },
 
-  // Caminho relativo ./ garante funcionamento tanto na raiz quanto em subdiretórios (GitHub Pages).
-  photo: './images/foto pessoal.jpeg',
+  // Caminho relativo ./ garante funcionamento tanto na raiz quanto em subdiretórios (GitHub Pages e InfinityFree).
+  photo: './images/foto-pessoal.jpeg',
 
   // Cada link usa { label, href }. Os rótulos também identificam os ícones;
   // para e-mail, href deve usar o protocolo mailto:.
