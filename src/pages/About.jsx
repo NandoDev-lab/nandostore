@@ -1,5 +1,5 @@
 import ReactMarkdown from 'react-markdown'
-import { FaArrowRight, FaEnvelope, FaGithub, FaGraduationCap, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa'
+import { FaArrowRight, FaEnvelope, FaFileDownload, FaGithub, FaGraduationCap, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa'
 import { profile } from '../data/profile'
 import { useLanguage } from '../i18n/useLanguage.js'
 
@@ -22,6 +22,16 @@ export default function About({ onNavigate }) {
     ...profile.professionalLinks.filter((l) => l.label === 'E-mail'),
     ...profile.socialLinks.filter((l) => l.label === 'WhatsApp'),
   ]
+
+  const whatsappLink = profile.socialLinks.find((l) => l.label === 'WhatsApp')?.href
+  const emailLink = profile.professionalLinks.find((l) => l.label === 'E-mail')?.href
+  const hasResumeFile = Boolean(profile.resume?.file)
+  const resumeHref = hasResumeFile
+    ? profile.resume.file
+    : emailLink
+      ? `${emailLink}?subject=${encodeURIComponent(t('resumeEmailSubject'))}`
+      : ''
+  const resumeButtonLabel = hasResumeFile ? t('downloadResume') : t('requestResume')
 
   return (
     <main className="about-page">
@@ -87,17 +97,36 @@ export default function About({ onNavigate }) {
             <p>{t('biographyPending')}</p>
           )}
 
-          {onNavigate && (
-            <div className="about-cta-row">
+          <div className="about-cta-row">
+            {onNavigate && (
               <button type="button" className="button primary" onClick={() => onNavigate('projects')}>
                 <span>{t('ctaProjects')}</span>
                 <FaArrowRight aria-hidden="true" />
               </button>
-              <button type="button" className="button secondary" onClick={() => onNavigate('ebooks')}>
-                <span>{t('explorePublications')}</span>
-              </button>
-            </div>
-          )}
+            )}
+            {resumeHref && (
+              <a
+                className="button secondary"
+                href={resumeHref}
+                download={hasResumeFile ? profile.resume.fileName : undefined}
+              >
+                <FaFileDownload aria-hidden="true" />
+                <span>{resumeButtonLabel}</span>
+              </a>
+            )}
+            {whatsappLink && (
+              <a className="button ghost" href={whatsappLink} target="_blank" rel="noreferrer">
+                <FaWhatsapp aria-hidden="true" />
+                <span>{t('talkWhatsapp')}</span>
+              </a>
+            )}
+            {emailLink && (
+              <a className="button ghost" href={emailLink}>
+                <FaEnvelope aria-hidden="true" />
+                <span>{t('sendEmail')}</span>
+              </a>
+            )}
+          </div>
 
           <div className="pending-list">
             {!biography && <span>{t('pendingBiography')}</span>}

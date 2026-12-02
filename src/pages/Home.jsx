@@ -7,6 +7,7 @@ import {
   FaCogs,
   FaDatabase,
   FaEnvelope,
+  FaFileDownload,
   FaFlask,
   FaGithub,
   FaGraduationCap,
@@ -75,6 +76,15 @@ export default function Home({ projects, ebooks, bannerBook, onOpen, onNavigate 
 
   const githubLink = profile.socialLinks.find((link) => link.label === 'GitHub')?.href
   const linkedinLink = profile.professionalLinks.find((link) => link.label === 'LinkedIn')?.href
+  const whatsappLink = profile.socialLinks.find((link) => link.label === 'WhatsApp')?.href
+  const emailLink = profile.professionalLinks.find((link) => link.label === 'E-mail')?.href
+  const hasResumeFile = Boolean(profile.resume?.file)
+  const resumeHref = hasResumeFile
+    ? profile.resume.file
+    : emailLink
+      ? `${emailLink}?subject=${encodeURIComponent(t('resumeEmailSubject'))}`
+      : ''
+  const resumeButtonLabel = hasResumeFile ? t('downloadResume') : t('requestResume')
 
   const orderedProjects = sortByRecent(projects)
   const filteredProjects = filterApps(orderedProjects, stageFilter)
@@ -127,6 +137,34 @@ export default function Home({ projects, ebooks, bannerBook, onOpen, onNavigate 
                 <span>LinkedIn</span>
               </a>
             )}
+          </div>
+
+          <div className="hero-direct-bar" aria-label={t('directContactLabel')}>
+            <span className="direct-bar-label">{t('directContactLabel')}</span>
+            <div className="direct-bar-actions">
+              {whatsappLink && (
+                <a className="direct-pill direct-whatsapp" href={whatsappLink} target="_blank" rel="noreferrer">
+                  <FaWhatsapp aria-hidden="true" />
+                  <span>{t('talkWhatsapp')}</span>
+                </a>
+              )}
+              {emailLink && (
+                <a className="direct-pill direct-email" href={emailLink}>
+                  <FaEnvelope aria-hidden="true" />
+                  <span>{t('sendEmail')}</span>
+                </a>
+              )}
+              {resumeHref && (
+                <a
+                  className="direct-pill direct-resume"
+                  href={resumeHref}
+                  download={hasResumeFile ? profile.resume.fileName : undefined}
+                >
+                  <FaFileDownload aria-hidden="true" />
+                  <span>{resumeButtonLabel}</span>
+                </a>
+              )}
+            </div>
           </div>
         </div>
 
@@ -362,6 +400,22 @@ export default function Home({ projects, ebooks, bannerBook, onOpen, onNavigate 
                 <span>{t('readFullTrajectory')}</span>
                 <FaArrowRight aria-hidden="true" />
               </button>
+              {resumeHref && (
+                <a
+                  className="button secondary"
+                  href={resumeHref}
+                  download={hasResumeFile ? profile.resume.fileName : undefined}
+                >
+                  <FaFileDownload aria-hidden="true" />
+                  <span>{resumeButtonLabel}</span>
+                </a>
+              )}
+              {whatsappLink && (
+                <a className="button ghost" href={whatsappLink} target="_blank" rel="noreferrer">
+                  <FaWhatsapp aria-hidden="true" />
+                  <span>{t('talkWhatsapp')}</span>
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -439,6 +493,28 @@ export default function Home({ projects, ebooks, bannerBook, onOpen, onNavigate 
             )
           })}
         </div>
+
+        {resumeHref && (
+          <div className="contact-resume-bar">
+            <div className="contact-resume-copy">
+              <span className="contact-icon contact-resume-icon" aria-hidden="true">
+                <FaFileDownload />
+              </span>
+              <div>
+                <strong>{t('resumeLabel')}</strong>
+                <span>{hasResumeFile ? t('resumeActionReady') : t('resumeActionRequest')}</span>
+              </div>
+            </div>
+            <a
+              className="button primary"
+              href={resumeHref}
+              download={hasResumeFile ? profile.resume.fileName : undefined}
+            >
+              <FaFileDownload aria-hidden="true" />
+              <span>{resumeButtonLabel}</span>
+            </a>
+          </div>
+        )}
       </section>
     </main>
   )

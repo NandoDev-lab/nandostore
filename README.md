@@ -74,6 +74,7 @@ npm run build:infinityfree
 - `src/data/categories.js`: filtros do catálogo.
 - `public/images/apps/`: ícones e screenshots reais.
 - `public/images/ebooks/`: capas e imagens promocionais públicas.
+- `public/docs/`: currículo em PDF (ex.: `public/docs/curriculo-fernando-saldanha.pdf`, configurado em `profile.resume.file` no arquivo `src/data/profile.js`).
 
 Os campos ainda não informados aparecem como **Pendente** ou **Descrição pendente** sem quebrar a interface. Substitua os campos vazios pelos caminhos relativos dos arquivos, por exemplo `./images/apps/meu-icone.png`.
 

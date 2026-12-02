@@ -159,11 +159,24 @@ Mon parcours réunit **logiciel, automatisation et analyse** afin de transformer
   // Caminho relativo ./ garante funcionamento tanto na raiz quanto em subdiretórios (GitHub Pages e InfinityFree).
   photo: './images/foto-pessoal.jpeg',
 
+  // Currículo em PDF. Salve o arquivo real em public/docs/curriculo-fernando-saldanha.pdf
+  // e preencha `file` com './docs/curriculo-fernando-saldanha.pdf' para ativar o download direto.
+  // Enquanto `file` estiver vazio, o botão oferece solicitação direta por e-mail sem gerar link quebrado.
+  resume: {
+    file: '',
+    fileName: 'Curriculo-Fernando-Saldanha.pdf',
+  },
+
   // Cada link usa { label, href }. Os rótulos também identificam os ícones;
   // para e-mail, href deve usar o protocolo mailto:.
   socialLinks: [
     { label: 'GitHub', href: 'https://github.com/NandoDev-lab' },
-    { label: 'WhatsApp', href: 'https://wa.me/5512996286354' },
+    {
+      label: 'WhatsApp',
+      href: `https://wa.me/5512996286354?text=${encodeURIComponent(
+        'Me interessei pelo seu portfólio, pode me adicionar para uma conversa profissional?',
+      )}`,
+    },
   ],
 
   professionalLinks: [
