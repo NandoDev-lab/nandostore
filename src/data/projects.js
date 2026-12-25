@@ -276,6 +276,71 @@ export const githubWebsiteProjects = [
     },
   },
   {
+    id: 'rifatudo',
+    name: 'RifaTudo',
+    type: 'project',
+    stage: 'published',
+    status: 'Publicado na Web',
+    platform: 'Web / Next.js',
+    category: 'Plataforma Web',
+    description: 'Plataforma para criação e gerenciamento de rifas virtuais com cartelas de números ou nomes.',
+    problemSummary:
+      'Organizar rifas de forma manual em papel ou planilhas dificulta o controle de participantes, a escolha de números ou nomes e o acompanhamento das cartelas.',
+    solutionSummary:
+      'Plataforma web desenvolvida em Next.js para criar e gerenciar rifas virtuais com cartelas configuráveis por números ou nomes.',
+    fullDescription:
+      'RifaTudo — Plataforma para criação e gerenciamento de rifas virtuais com cartelas de números ou nomes.',
+    keywords: ['rifatudo', 'rifa virtual', 'cartelas', 'números', 'nomes', 'nextjs', 'web', 'vercel'],
+    technologies: ['Next.js', 'React', 'Vercel'],
+    repository: '',
+    demo: 'https://rifatudo-3s58.vercel.app/',
+    website: 'https://rifatudo-3s58.vercel.app/',
+    embeddable: true,
+    icon: '',
+    screenshots: [],
+    caseStudy: {
+      problem:
+        'A gestão manual de rifas frequentemente gera descontrole na reserva de números ou nomes, dificuldade de compartilhamento e retrabalho no acompanhamento das cartelas.',
+      solutionConception:
+        'O RifaTudo foi concebido como uma plataforma web em Next.js dedicada à criação e ao gerenciamento de rifas virtuais, oferecendo cartelas baseadas tanto em números quanto em nomes.',
+      requirements: {
+        functional: [
+          'Criação e gerenciamento de rifas virtuais.',
+          'Suporte a cartelas com números ou nomes.',
+        ],
+        businessRules: [],
+      },
+      architecture: {
+        stack: ['Next.js', 'React', 'Vercel'],
+        structure: '',
+        integrations: [],
+        database: '',
+        technicalDecisions: '',
+      },
+      development: {
+        summary: '',
+        challenges: [],
+        aiAssistance: '',
+      },
+      testing: {
+        approach: '',
+        findings: [],
+        fixes: [],
+      },
+      results: {
+        demoVideos: [],
+        highlights: [
+          'Plataforma web publicada em produção na Vercel: https://rifatudo-3s58.vercel.app/.',
+        ],
+        technicalDemos: [{ label: 'RifaTudo (Web)', url: 'https://rifatudo-3s58.vercel.app/' }],
+      },
+      competenciesDemonstrated: [
+        'Desenvolvimento de plataforma web interativa com Next.js',
+        'Publicação e disponibilização de plataforma em produção na Vercel',
+      ],
+    },
+  },
+  {
     id: 'pokenextjs',
     name: 'PokeNextJS',
     type: 'project',
