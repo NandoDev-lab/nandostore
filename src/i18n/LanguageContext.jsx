@@ -68,6 +68,7 @@ const translations = {
     stageDemonstration: 'Projetos demonstrativos',
     stagePublishedSingular: 'Produto publicado',
     stageInDevelopmentSingular: 'Em desenvolvimento',
+    comingSoonBadge: 'Em breve',
     stagePrototypeSingular: 'Protótipo / Experimento',
     stageDemonstrationSingular: 'Projeto demonstrativo',
 
@@ -358,6 +359,7 @@ const translations = {
     stageDemonstration: 'Demonstration projects',
     stagePublishedSingular: 'Published product',
     stageInDevelopmentSingular: 'In development',
+    comingSoonBadge: 'Coming soon',
     stagePrototypeSingular: 'Prototype / Experiment',
     stageDemonstrationSingular: 'Demonstration project',
 

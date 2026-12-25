@@ -25,6 +25,7 @@ export default function ProductCard({ item, onOpen }) {
         <div className="project-card-title-group">
           <div className="project-card-badges">
             <span className={`stage-badge stage-${stage}`}>{stageLabel}</span>
+            {stage === 'in-development' && <span className="meta-pill">{t('comingSoonBadge')}</span>}
             {item.platform && <span className="meta-pill">{item.platform}</span>}
           </div>
           <h3>

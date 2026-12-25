@@ -143,6 +143,7 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
           <div className="case-study-badges">
             <span className="eyebrow">{t('caseStudyEyebrow')}</span>
             <span className={`stage-badge stage-${stage}`}>{stageLabel}</span>
+            {stage === 'in-development' && <span className="meta-pill">{t('comingSoonBadge')}</span>}
             {item.platform && <span className="meta-pill">{item.platform}</span>}
           </div>
 
