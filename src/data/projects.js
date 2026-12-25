@@ -209,6 +209,73 @@ export const githubWebsiteProjects = [
     },
   },
   {
+    id: 'responsible',
+    name: 'Responsible',
+    type: 'project',
+    stage: 'published',
+    status: 'Publicado na Web (PWA)',
+    platform: 'Web / PWA',
+    category: 'Plataforma Web / Produtividade',
+    description:
+      'Organizador inteligente de rotina doméstica. Distribua tarefas de forma equilibrada ao longo da semana, mesmo offline.',
+    problemSummary:
+      'Distribuir e acompanhar tarefas domésticas de forma equilibrada ao longo da semana sem perder a organização no dia a dia, inclusive quando não há conexão com a internet.',
+    solutionSummary:
+      'Plataforma web progressiva (PWA) para organização inteligente de rotina doméstica, permitindo distribuir tarefas equilibradamente ao longo da semana com suporte offline.',
+    fullDescription:
+      'Responsible — Organizador inteligente de rotina doméstica. Distribua tarefas de forma equilibrada ao longo da semana, mesmo offline.',
+    keywords: ['responsible', 'rotina doméstica', 'tarefas', 'organizador', 'pwa', 'offline', 'web', 'vercel'],
+    technologies: ['Web', 'PWA', 'Suporte Offline', 'Vercel'],
+    repository: '',
+    demo: 'https://responsible-eight.vercel.app/',
+    website: 'https://responsible-eight.vercel.app/',
+    embeddable: true,
+    icon: '',
+    screenshots: [],
+    caseStudy: {
+      problem:
+        'Organizar a rotina doméstica semanal de forma equilibrada exige visibilidade clara das tarefas e praticidade de acesso no cotidiano, mesmo em momentos sem conexão com a internet.',
+      solutionConception:
+        'O Responsible foi concebido como um organizador inteligente de rotina doméstica em formato de aplicação web progressiva (PWA), estruturado para distribuir tarefas de maneira equilibrada ao longo da semana com funcionamento offline.',
+      requirements: {
+        functional: [
+          'Organização inteligente da rotina doméstica.',
+          'Distribuição equilibrada de tarefas ao longo da semana.',
+          'Funcionamento como aplicação web progressiva (PWA) com suporte offline.',
+        ],
+        businessRules: [],
+      },
+      architecture: {
+        stack: ['Web', 'PWA', 'Vercel'],
+        structure: '',
+        integrations: ['Manifesto PWA e suporte offline no navegador'],
+        database: '',
+        technicalDecisions: '',
+      },
+      development: {
+        summary: '',
+        challenges: [],
+        aiAssistance: '',
+      },
+      testing: {
+        approach: '',
+        findings: [],
+        fixes: [],
+      },
+      results: {
+        demoVideos: [],
+        highlights: [
+          'Plataforma web progressiva (PWA) publicada e acessível em https://responsible-eight.vercel.app/.',
+        ],
+        technicalDemos: [{ label: 'Responsible (PWA)', url: 'https://responsible-eight.vercel.app/' }],
+      },
+      competenciesDemonstrated: [
+        'Concepção e desenvolvimento de plataforma web de produtividade (PWA)',
+        'Arquitetura com suporte offline e publicação em produção na Vercel',
+      ],
+    },
+  },
+  {
     id: 'pokenextjs',
     name: 'PokeNextJS',
     type: 'project',
