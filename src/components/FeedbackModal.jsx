@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLanguage } from '../i18n/useLanguage.js'
 
 /**
@@ -7,7 +7,17 @@ import { useLanguage } from '../i18n/useLanguage.js'
  */
 export default function FeedbackModal({ item, open, onClose }) {
   const { t } = useLanguage()
-  const [shared, setShared] = useState(false)
+  const [copiedUrl, setCopiedUrl] = useState('')
+
+  useEffect(() => {
+    if (!open) return undefined
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [open, onClose])
+
   if (!open) return null
 
   const isProject = item && item.type !== 'ebook'
@@ -16,14 +26,24 @@ export default function FeedbackModal({ item, open, onClose }) {
   const url = item
     ? `${window.location.origin}${window.location.pathname}#/${routePrefix}/${item.id}`
     : window.location.href
+  const shared = copiedUrl === url
+
+  const handleClose = () => {
+    setCopiedUrl('')
+    onClose()
+  }
 
   const share = async () => {
     const shareData = { title, text: t(isProject ? 'shareAppText' : 'shareSiteText'), url }
     if (navigator.share) {
       await navigator.share(shareData).catch(() => {})
-    } else {
-      await navigator.clipboard?.writeText(url)
-      setShared(true)
+    } else if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(url)
+        setCopiedUrl(url)
+      } catch {
+        // Ignora falha quando o navegador bloqueia acesso à área de transferência.
+      }
     }
   }
 
@@ -31,10 +51,10 @@ export default function FeedbackModal({ item, open, onClose }) {
     <div
       className="modal-backdrop"
       role="presentation"
-      onMouseDown={(event) => event.target === event.currentTarget && onClose()}
+      onMouseDown={(event) => event.target === event.currentTarget && handleClose()}
     >
       <section className="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
-        <button type="button" className="modal-close" onClick={onClose} aria-label={t('close')}>
+        <button type="button" className="modal-close" onClick={handleClose} aria-label={t('close')}>
           ×
         </button>
         <span className="eyebrow">{t('feedbackEyebrow')}</span>
@@ -42,11 +62,11 @@ export default function FeedbackModal({ item, open, onClose }) {
         <p>{item ? t('feedbackAppDescription').replace('{name}', title) : t('feedbackDescription')}</p>
         <div className="feedback-actions">
           {isProject && item.googlePlay ? (
-            <a className="button primary" href={item.googlePlay} target="_blank" rel="noreferrer" onClick={onClose}>
+            <a className="button primary" href={item.googlePlay} target="_blank" rel="noreferrer" onClick={handleClose}>
               {t('rateApp')} <span>↗</span>
             </a>
           ) : (
-            <button type="button" className="button primary" onClick={onClose}>
+            <button type="button" className="button primary" onClick={handleClose}>
               {t('positiveRating')} <span>♥</span>
             </button>
           )}
@@ -54,7 +74,7 @@ export default function FeedbackModal({ item, open, onClose }) {
             {shared ? t('copied') : t('share')} <span>↗</span>
           </button>
         </div>
-        <button type="button" className="modal-later" onClick={onClose}>
+        <button type="button" className="modal-later" onClick={handleClose}>
           {t('maybeLater')}
         </button>
       </section>

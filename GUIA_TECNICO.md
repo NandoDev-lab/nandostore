@@ -56,9 +56,9 @@ index.html
 
 ## Navegação e estado global
 
-O roteamento usa o fragmento da URL (`window.location.hash`), adequado para hospedagem estática sem configuração de servidor. As seções são `#/home`, `#/apps`, `#/ebooks` e `#/about`; os detalhes usam `#/app/{id}` ou `#/ebook/{id}`. Ao detectar `hashchange`, `App` atualiza a rota e localiza o registro correspondente em `catalogItems`.
+O roteamento usa o fragmento da URL (`window.location.hash`), adequado para hospedagem estática sem configuração de servidor. As seções canônicas são `#/home`, `#/projects`, `#/ebooks` e `#/about`; os detalhes usam `#/project/{id}` ou `#/ebook/{id}`, mantendo compatibilidade com links legados (`#/apps`, `#/app/{id}`, `#/game/{id}`). Ao detectar `hashchange`, `App` atualiza a rota e localiza o registro correspondente em `portfolioProjects` ou `ebooks`.
 
-`navigate` limpa a busca e a seleção antes de trocar de seção. `openItem` cria o hash do detalhe e volta o scroll ao topo. O botão de voltar do detalhe navega para a página inicial.
+`navigate` limpa a busca e a seleção antes de trocar de seção. `openItem` cria o hash do detalhe e volta o scroll ao topo. O botão de voltar do estudo de caso retorna para `#/projects`, e o do detalhe de e-book retorna para `#/ebooks`.
 
 As preferências e estados simples são persistidos em `localStorage`:
 
@@ -67,7 +67,6 @@ As preferências e estados simples são persistidos em `localStorage`:
 | `nandostore-language` | Idioma selecionado. |
 | `nandostore-theme` | Tema claro ou escuro. |
 | `nandostore-visits` | Contador de visitas. |
-| `nandostore-feedback-seen` | Impede reabrir automaticamente o primeiro modal de feedback. |
 | `nandostore-banner-book` | Identificador da capa exibida anteriormente no banner, para alterná-la na próxima recarga. |
 
 O modal de feedback usa `navigator.share` quando disponível. Em navegadores sem essa API, tenta copiar a URL com `navigator.clipboard` e mostra confirmação local.
@@ -92,7 +91,7 @@ Cada entrada em `ebooks.js` usa `type: 'ebook'`, `id`, `title` e `titleTranslati
 
 `projects.js` mantém duas listas independentes. Cada projeto demonstrável pode conter `id`, `name`, `description`, `technologies`, `repository`, `demo` e `image`. As listas vazias exibem um estado orientativo, sem criar projetos fictícios.
 
-`categories.js` define os IDs usados nos botões de filtro. `filterApps` compara o `type` do registro com esses IDs; o filtro `all` inclui todos os apps e jogos.
+`projectStages` em `src/data/projects.js` define os estágios usados nos botões de filtro (`all`, `published`, `in-development`, `prototype`, `demonstration`). `filterApps` filtra por estágio de maturidade e preserva compatibilidade com filtros legados por tipo (`app`, `game`, `project`).
 
 ## Internacionalização
 

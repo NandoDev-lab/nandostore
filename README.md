@@ -141,4 +141,4 @@ As traduções principais ficam em `src/i18n/LanguageContext.jsx` e as traduçõ
 
 Novos idiomas podem ser adicionados sem alterar as páginas ou os componentes. Para obter tradução automática de idiomas adicionais, seria necessário integrar um serviço externo de tradução.
 
-O sitemap contém placeholders para usuário e repositório: atualize `public/sitemap.xml` antes da publicação.
+O `public/sitemap.xml` e o `public/robots.txt` já apontam para o endereço oficial do GitHub Pages (`https://nandodev-lab.github.io/nandostore/`). Atualize-os caso publique em domínio próprio.

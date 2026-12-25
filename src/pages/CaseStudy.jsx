@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   FaArrowLeft,
   FaArrowRight,
@@ -69,6 +69,15 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
   const { t } = useLanguage()
   const [lightboxImage, setLightboxImage] = useState(null)
 
+  useEffect(() => {
+    if (!lightboxImage) return undefined
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setLightboxImage(null)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [lightboxImage])
+
   const cs = {
     ...emptyCaseStudy,
     ...(item.caseStudy || {}),
@@ -119,7 +128,7 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
   return (
     <main className="case-study-page">
       <div className="case-study-topbar">
-        <button className="back-button" onClick={onBack}>
+        <button type="button" className="back-button" onClick={onBack}>
           <FaArrowLeft aria-hidden="true" />
           <span>{t('backToProjects')}</span>
         </button>
@@ -178,7 +187,7 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
                 <span aria-hidden="true">↗</span>
               </a>
             )}
-            <button className="button ghost" onClick={onFeedback}>
+            <button type="button" className="button ghost" onClick={onFeedback}>
               <FaShareAlt aria-hidden="true" />
               <span>{t('share')}</span>
             </button>
@@ -570,6 +579,12 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
                   <a className="button secondary" href={demoUrl} target="_blank" rel="noreferrer">
                     <FaExternalLinkAlt aria-hidden="true" />
                     <span>{t('csWebsite')}</span>
+                  </a>
+                )}
+                {item.download && (
+                  <a className="button secondary" href={item.download} target="_blank" rel="noreferrer">
+                    <span>{t('download')}</span>
+                    <span aria-hidden="true">↗</span>
                   </a>
                 )}
                 {!item.googlePlay && !repoUrl && !demoUrl && !item.download && (
