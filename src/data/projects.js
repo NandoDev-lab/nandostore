@@ -146,21 +146,66 @@ export const githubWebsiteProjects = [
   // Cada site cadastrado aqui com `demo` (URL publicada) carrega automaticamente
   // um preview interativo em iframe na seção "Sites e plataformas" e no Estudo de Caso.
   // Defina `embeddable: false` somente se o domínio bloquear exibição em iframe (X-Frame-Options/CSP).
-  // {
-  //   id: 'nome-do-site',
-  //   name: 'Nome do site ou plataforma',
-  //   type: 'project',
-  //   stage: 'published',
-  //   platform: 'Web',
-  //   category: 'Site / Plataforma Web',
-  //   description: 'Resumo do site ou plataforma publicada.',
-  //   problemSummary: '',
-  //   solutionSummary: '',
-  //   technologies: ['React', 'Vite', 'CSS'],
-  //   repository: 'https://github.com/NandoDev-lab/repositorio',
-  //   demo: 'https://exemplo.com/',
-  //   embeddable: true,
-  //   icon: '',
-  //   screenshots: [],
-  // },
+  {
+    id: 'gramalex',
+    name: 'GramaLex',
+    type: 'project',
+    stage: 'published',
+    status: 'Publicado na Web (PWA)',
+    platform: 'Web / PWA',
+    category: 'Plataforma Web / PWA',
+    description: 'Dicionário gramatical multilíngue pessoal.',
+    problemSummary:
+      'Organizar e consultar referências gramaticais em múltiplos idiomas de forma pessoal, rápida e acessível diretamente pelo navegador ou como aplicativo instalável (PWA).',
+    solutionSummary:
+      'Aplicação web progressiva (PWA) publicada na Vercel que funciona como um dicionário gramatical multilíngue pessoal.',
+    fullDescription: 'GramaLex — Dicionário gramatical multilíngue pessoal, publicado como aplicação web progressiva (PWA).',
+    keywords: ['gramalex', 'pwa', 'dicionário', 'gramática', 'multilíngue', 'web', 'vercel'],
+    technologies: ['Web', 'PWA', 'Vercel'],
+    repository: '',
+    demo: 'https://gramalex-pwa.vercel.app/',
+    website: 'https://gramalex-pwa.vercel.app/',
+    embeddable: true,
+    icon: '',
+    screenshots: [],
+    caseStudy: {
+      problem:
+        'A consulta e organização pessoal de conteúdos gramaticais em diferentes idiomas exige uma ferramenta dedicada, rápida e acessível tanto no computador quanto no celular.',
+      solutionConception:
+        'O GramaLex foi concebido como uma aplicação web progressiva (PWA) para atuar como dicionário gramatical multilíngue pessoal, publicado na web com acesso imediato pelo navegador.',
+      requirements: {
+        functional: [
+          'Consulta e organização de conteúdo como dicionário gramatical multilíngue pessoal.',
+          'Acesso direto via navegador com suporte a aplicação web progressiva (PWA).',
+        ],
+        businessRules: [],
+      },
+      architecture: {
+        stack: ['Web', 'PWA'],
+        structure: '',
+        integrations: [],
+        database: '',
+        technicalDecisions: '',
+      },
+      development: {
+        summary: '',
+        challenges: [],
+        aiAssistance: '',
+      },
+      testing: {
+        approach: '',
+        findings: [],
+        fixes: [],
+      },
+      results: {
+        demoVideos: [],
+        highlights: ['Aplicação web progressiva (PWA) publicada e acessível publicamente em https://gramalex-pwa.vercel.app/.'],
+        technicalDemos: [{ label: 'GramaLex (PWA)', url: 'https://gramalex-pwa.vercel.app/' }],
+      },
+      competenciesDemonstrated: [
+        'Desenvolvimento e publicação de aplicação web progressiva (PWA)',
+        'Publicação de plataforma web em produção',
+      ],
+    },
+  },
 ]
