@@ -208,4 +208,70 @@ export const githubWebsiteProjects = [
       ],
     },
   },
+  {
+    id: 'pokenextjs',
+    name: 'PokeNextJS',
+    type: 'project',
+    stage: 'demonstration',
+    status: 'Publicado na Vercel',
+    platform: 'Web / Next.js',
+    category: 'Projeto Demonstrativo Web',
+    description: 'Um dos primeiros projetos web desenvolvidos com Next.js, publicado na Vercel.',
+    problemSummary:
+      'Explorar na prática a criação e publicação de uma aplicação web utilizando Next.js como um dos primeiros projetos com o framework.',
+    solutionSummary:
+      'Aplicação web desenvolvida em Next.js e publicada na Vercel como projeto demonstrativo inicial com o framework.',
+    fullDescription: 'PokeNextJS — um dos primeiros projetos criados em Next.js e publicados na Vercel.',
+    keywords: ['pokenextjs', 'nextjs', 'next.js', 'react', 'web', 'vercel', 'demonstrativo'],
+    technologies: ['Next.js', 'React', 'Vercel'],
+    repository: '',
+    demo: 'https://pokenextjs-kt3woz11k-fernando-saldanhas-projects.vercel.app/',
+    website: 'https://pokenextjs-kt3woz11k-fernando-saldanhas-projects.vercel.app/',
+    embeddable: true,
+    icon: '',
+    screenshots: [],
+    caseStudy: {
+      problem:
+        'Projeto inicial voltado à prática e consolidação do desenvolvimento web moderno utilizando Next.js desde a construção até o deploy em produção.',
+      solutionConception:
+        'Desenvolvimento do PokeNextJS com Next.js e publicação direta na Vercel, servindo como marco inicial na trajetória com o framework.',
+      requirements: {
+        functional: [],
+        businessRules: [],
+      },
+      architecture: {
+        stack: ['Next.js', 'React', 'Vercel'],
+        structure: '',
+        integrations: [],
+        database: '',
+        technicalDecisions: '',
+      },
+      development: {
+        summary: '',
+        challenges: [],
+        aiAssistance: '',
+      },
+      testing: {
+        approach: '',
+        findings: [],
+        fixes: [],
+      },
+      results: {
+        demoVideos: [],
+        highlights: [
+          'Um dos primeiros projetos desenvolvidos em Next.js, publicado e acessível na Vercel.',
+        ],
+        technicalDemos: [
+          {
+            label: 'PokeNextJS (Vercel)',
+            url: 'https://pokenextjs-kt3woz11k-fernando-saldanhas-projects.vercel.app/',
+          },
+        ],
+      },
+      competenciesDemonstrated: [
+        'Desenvolvimento de aplicação web com Next.js',
+        'Deploy e publicação de projetos web na Vercel',
+      ],
+    },
+  },
 ]
