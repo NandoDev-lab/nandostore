@@ -481,6 +481,44 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
               </div>
             )}
 
+            {demoUrl && item.embeddable !== false && (
+              <div className="cs-subblock">
+                <h3>{t('livePreview')}</h3>
+                <div className="iframe-preview-shell iframe-preview-shell-lg">
+                  <div className="iframe-preview-bar">
+                    <span className="iframe-dots" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <span className="iframe-url" title={demoUrl}>
+                      {demoUrl}
+                    </span>
+                    <a
+                      className="iframe-open-link"
+                      href={demoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${t('openSite')} — ${item.name}`}
+                      title={t('openSite')}
+                    >
+                      <FaExternalLinkAlt aria-hidden="true" />
+                    </a>
+                  </div>
+                  <div className="iframe-preview-viewport iframe-preview-viewport-lg">
+                    <iframe
+                      className="iframe-preview-frame"
+                      src={demoUrl}
+                      title={`${t('livePreview')} — ${item.name}`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
             <div className="cs-subblock">
               <h3>{t('csDemoVideos')}</h3>
               {cs.results.demoVideos.length > 0 ? (

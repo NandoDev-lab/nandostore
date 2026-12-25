@@ -304,6 +304,8 @@ export default function Home({ projects, ebooks, bannerBook, onOpen, onNavigate 
             projects={githubWebsiteProjects}
             icon="<>"
             onOpen={onOpen}
+            enableIframePreview
+            wide
           />
         </div>
       </Section>

@@ -143,20 +143,23 @@ export const accountingAutomationProjects = [
 ]
 
 export const githubWebsiteProjects = [
-  // Exemplo de estrutura pronta para estudo de caso completo:
+  // Cada site cadastrado aqui com `demo` (URL publicada) carrega automaticamente
+  // um preview interativo em iframe na seção "Sites e plataformas" e no Estudo de Caso.
+  // Defina `embeddable: false` somente se o domínio bloquear exibição em iframe (X-Frame-Options/CSP).
   // {
   //   id: 'nome-do-site',
-  //   name: 'Nome do site',
+  //   name: 'Nome do site ou plataforma',
   //   type: 'project',
-  //   stage: 'demonstration',
+  //   stage: 'published',
   //   platform: 'Web',
-  //   category: 'Desenvolvimento Web',
-  //   description: 'Resumo do site criado e publicado no GitHub.',
+  //   category: 'Site / Plataforma Web',
+  //   description: 'Resumo do site ou plataforma publicada.',
   //   problemSummary: '',
   //   solutionSummary: '',
-  //   technologies: ['HTML', 'CSS', 'JavaScript'],
-  //   repository: '',
-  //   demo: '',
+  //   technologies: ['React', 'Vite', 'CSS'],
+  //   repository: 'https://github.com/NandoDev-lab/repositorio',
+  //   demo: 'https://exemplo.com/',
+  //   embeddable: true,
   //   icon: '',
   //   screenshots: [],
   // },

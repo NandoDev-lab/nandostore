@@ -260,10 +260,12 @@ const translations = {
     accountingLgpdTitle: 'Demonstrações restritas por confidencialidade (LGPD)',
     accountingLgpdMessage:
       'As demonstrações não podem ser divulgadas publicamente por conterem dados sensíveis protegidos pela LGPD.',
-    github: 'PROJETOS WEB & REPOSITÓRIOS',
-    githubTitle: 'Aplicações e sites demonstrativos no GitHub',
+    github: 'SITES & PLATAFORMAS',
+    githubTitle: 'Sites e plataformas publicados',
     githubDescription:
-      'Vitrine preparada para demonstrar projetos web, protótipos e experimentos técnicos publicados no GitHub.',
+      'Visualize os sites e plataformas publicados diretamente em prévia interativa carregada em iframe.',
+    livePreview: 'Prévia ao vivo',
+    openSite: 'Abrir site',
     emptyShowcase: 'Nenhuma demonstração cadastrada ainda.',
     addProjects: 'Cadastre projetos reais em',
     nothing: 'Nada encontrado ainda',
@@ -549,10 +551,12 @@ const translations = {
     accountingLgpdTitle: 'Demonstrations restricted due to data privacy (LGPD)',
     accountingLgpdMessage:
       'Demonstrations cannot be publicly disclosed because they involve sensitive data protected under the LGPD.',
-    github: 'WEB PROJECTS & REPOSITORIES',
-    githubTitle: 'Web applications & demos on GitHub',
+    github: 'WEBSITES & PLATFORMS',
+    githubTitle: 'Published websites & platforms',
     githubDescription:
-      'Showcase prepared for web applications, prototypes, and technical experiments published on GitHub.',
+      'Explore published websites and platforms loaded directly in live interactive iframe previews.',
+    livePreview: 'Live preview',
+    openSite: 'Open site',
     emptyShowcase: 'No demonstration added yet.',
     addProjects: 'Add real projects in',
     nothing: 'Nothing found yet',
