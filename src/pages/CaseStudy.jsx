@@ -88,6 +88,8 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
     results: { ...emptyCaseStudy.results, ...(item.caseStudy?.results || {}) },
   }
 
+  const isGame = item.type === 'game'
+  const cs1Heading = isGame ? t('cs1TitleGame') : t('cs1Title')
   const stage = getProjectStage(item)
   const stageLabel = t(getStageLabelKey(stage))
   const combinedStack = Array.from(new Set([...(cs.architecture.stack || []), ...(item.technologies || [])])).filter(Boolean)
@@ -97,7 +99,7 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
   const otherProjects = projects.filter((project) => project.id !== item.id).slice(0, 3)
 
   const sectionAnchors = [
-    { id: 'cs-problem', label: t('cs1Title') },
+    { id: 'cs-problem', label: cs1Heading },
     { id: 'cs-conception', label: t('cs2Title') },
     { id: 'cs-requirements', label: t('cs3Title') },
     { id: 'cs-architecture', label: t('cs4Title') },
@@ -227,7 +229,7 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
               <span className="cs-icon" aria-hidden="true">
                 <FaSearch />
               </span>
-              <h2>{t('cs1Title')}</h2>
+              <h2>{cs1Heading}</h2>
             </div>
             {problemText ? <p className="cs-paragraph">{problemText}</p> : <PreparedNotice text={t('caseStudyPrepared')} />}
           </section>
