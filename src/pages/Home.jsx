@@ -294,6 +294,8 @@ export default function Home({ projects, ebooks, bannerBook, onOpen, onNavigate 
             projects={accountingAutomationProjects}
             icon="Py"
             onOpen={onOpen}
+            emptyTitle={t('accountingLgpdTitle')}
+            emptyMessage={t('accountingLgpdMessage')}
           />
           <ProjectShowcase
             eyebrow={t('github')}
@@ -302,6 +304,8 @@ export default function Home({ projects, ebooks, bannerBook, onOpen, onNavigate 
             projects={githubWebsiteProjects}
             icon="<>"
             onOpen={onOpen}
+            enableIframePreview
+            wide
           />
         </div>
       </Section>

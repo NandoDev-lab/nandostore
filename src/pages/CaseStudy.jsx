@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   FaArrowLeft,
   FaArrowRight,
@@ -69,6 +69,15 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
   const { t } = useLanguage()
   const [lightboxImage, setLightboxImage] = useState(null)
 
+  useEffect(() => {
+    if (!lightboxImage) return undefined
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setLightboxImage(null)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [lightboxImage])
+
   const cs = {
     ...emptyCaseStudy,
     ...(item.caseStudy || {}),
@@ -79,6 +88,8 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
     results: { ...emptyCaseStudy.results, ...(item.caseStudy?.results || {}) },
   }
 
+  const isGame = item.type === 'game'
+  const cs1Heading = isGame ? t('cs1TitleGame') : t('cs1Title')
   const stage = getProjectStage(item)
   const stageLabel = t(getStageLabelKey(stage))
   const combinedStack = Array.from(new Set([...(cs.architecture.stack || []), ...(item.technologies || [])])).filter(Boolean)
@@ -88,7 +99,7 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
   const otherProjects = projects.filter((project) => project.id !== item.id).slice(0, 3)
 
   const sectionAnchors = [
-    { id: 'cs-problem', label: t('cs1Title') },
+    { id: 'cs-problem', label: cs1Heading },
     { id: 'cs-conception', label: t('cs2Title') },
     { id: 'cs-requirements', label: t('cs3Title') },
     { id: 'cs-architecture', label: t('cs4Title') },
@@ -119,7 +130,7 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
   return (
     <main className="case-study-page">
       <div className="case-study-topbar">
-        <button className="back-button" onClick={onBack}>
+        <button type="button" className="back-button" onClick={onBack}>
           <FaArrowLeft aria-hidden="true" />
           <span>{t('backToProjects')}</span>
         </button>
@@ -134,6 +145,7 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
           <div className="case-study-badges">
             <span className="eyebrow">{t('caseStudyEyebrow')}</span>
             <span className={`stage-badge stage-${stage}`}>{stageLabel}</span>
+            {stage === 'in-development' && <span className="meta-pill">{t('comingSoonBadge')}</span>}
             {item.platform && <span className="meta-pill">{item.platform}</span>}
           </div>
 
@@ -178,7 +190,7 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
                 <span aria-hidden="true">↗</span>
               </a>
             )}
-            <button className="button ghost" onClick={onFeedback}>
+            <button type="button" className="button ghost" onClick={onFeedback}>
               <FaShareAlt aria-hidden="true" />
               <span>{t('share')}</span>
             </button>
@@ -217,7 +229,7 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
               <span className="cs-icon" aria-hidden="true">
                 <FaSearch />
               </span>
-              <h2>{t('cs1Title')}</h2>
+              <h2>{cs1Heading}</h2>
             </div>
             {problemText ? <p className="cs-paragraph">{problemText}</p> : <PreparedNotice text={t('caseStudyPrepared')} />}
           </section>
@@ -469,6 +481,44 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
               </div>
             )}
 
+            {demoUrl && item.embeddable !== false && (
+              <div className="cs-subblock">
+                <h3>{t('livePreview')}</h3>
+                <div className="iframe-preview-shell iframe-preview-shell-lg">
+                  <div className="iframe-preview-bar">
+                    <span className="iframe-dots" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <span className="iframe-url" title={demoUrl}>
+                      {demoUrl}
+                    </span>
+                    <a
+                      className="iframe-open-link"
+                      href={demoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${t('openSite')} — ${item.name}`}
+                      title={t('openSite')}
+                    >
+                      <FaExternalLinkAlt aria-hidden="true" />
+                    </a>
+                  </div>
+                  <div className="iframe-preview-viewport iframe-preview-viewport-lg">
+                    <iframe
+                      className="iframe-preview-frame"
+                      src={demoUrl}
+                      title={`${t('livePreview')} — ${item.name}`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
             <div className="cs-subblock">
               <h3>{t('csDemoVideos')}</h3>
               {cs.results.demoVideos.length > 0 ? (
@@ -570,6 +620,12 @@ export default function CaseStudy({ item, projects = [], onBack, onOpen, onFeedb
                   <a className="button secondary" href={demoUrl} target="_blank" rel="noreferrer">
                     <FaExternalLinkAlt aria-hidden="true" />
                     <span>{t('csWebsite')}</span>
+                  </a>
+                )}
+                {item.download && (
+                  <a className="button secondary" href={item.download} target="_blank" rel="noreferrer">
+                    <span>{t('download')}</span>
+                    <span aria-hidden="true">↗</span>
                   </a>
                 )}
                 {!item.googlePlay && !repoUrl && !demoUrl && !item.download && (

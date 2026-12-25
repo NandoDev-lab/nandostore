@@ -14,7 +14,7 @@ export default function EbookCard({ item, onOpen }) {
       <h3>{title}</h3>
       <p>{item.author}</p>
       <div className="card-meta"><span>{item.category || t('pendingCategory')}</span><span>{t('digital')}</span><span>{t('originalLanguage')}</span></div>
-      <button className="text-button" onClick={() => onOpen(item)}>{t('readDetails')} <span aria-hidden="true">↗</span></button>
+      <button type="button" className="text-button" onClick={() => onOpen(item)}>{t('readDetails')} <span aria-hidden="true">↗</span></button>
     </div>
   </article>
 }

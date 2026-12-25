@@ -114,9 +114,10 @@ function AppContent() {
   } else if (selected) {
     content =
       selected.type === 'ebook' ? (
-        <Detail item={selected} onBack={() => navigate('ebooks')} onFeedback={() => openFeedback(selected)} />
+        <Detail key={selected.id} item={selected} onBack={() => navigate('ebooks')} onFeedback={() => openFeedback(selected)} />
       ) : (
         <CaseStudy
+          key={selected.id}
           item={selected}
           projects={portfolioProjects}
           onBack={() => navigate('projects')}

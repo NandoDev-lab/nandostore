@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://nandodev-lab.github.io/nandostore/sitemap.xml

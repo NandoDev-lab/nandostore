@@ -8,6 +8,7 @@ import { getProjectStage, getStageLabelKey } from '../utils/catalog'
 // principais e acesso direto ao estudo de caso completo.
 export default function ProductCard({ item, onOpen }) {
   const { t } = useLanguage()
+  const isGame = item.type === 'game'
   const stage = getProjectStage(item)
   const stageLabel = t(getStageLabelKey(stage))
   const technologies = (item.technologies || []).slice(0, 4)
@@ -25,6 +26,7 @@ export default function ProductCard({ item, onOpen }) {
         <div className="project-card-title-group">
           <div className="project-card-badges">
             <span className={`stage-badge stage-${stage}`}>{stageLabel}</span>
+            {stage === 'in-development' && <span className="meta-pill">{t('comingSoonBadge')}</span>}
             {item.platform && <span className="meta-pill">{item.platform}</span>}
           </div>
           <h3>
@@ -38,8 +40,10 @@ export default function ProductCard({ item, onOpen }) {
 
       <div className="project-card-body">
         <div className="case-snippet">
-          <span className="snippet-label">{t('labelProblem')}</span>
-          <p className={problemText ? undefined : 'snippet-pending'}>{problemText || t('problemPending')}</p>
+          <span className="snippet-label">{t(isGame ? 'labelInnovation' : 'labelProblem')}</span>
+          <p className={problemText ? undefined : 'snippet-pending'}>
+            {problemText || t(isGame ? 'innovationPending' : 'problemPending')}
+          </p>
         </div>
 
         <div className="case-snippet">
