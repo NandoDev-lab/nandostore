@@ -103,7 +103,7 @@ const translations = {
     compAndroidTitle: 'Desenvolvimento Android',
     compAndroidDesc:
       'Criação, empacotamento e publicação de aplicativos e jogos Android na Google Play Store.',
-    compAndroidEvidence: '4 produtos publicados na Google Play e 2 em desenvolvimento.',
+    compAndroidEvidence: '4 produtos publicados na Google Play e 1 em desenvolvimento.',
     compWebTitle: 'Desenvolvimento Web',
     compWebDesc:
       'Interfaces responsivas, arquitetura modular em componentes, suporte multilíngue, tema claro/escuro e publicação estática automatizada.',
@@ -394,7 +394,7 @@ const translations = {
     compSoftwareEvidence: 'Applied across published Android apps and the NandoStore portal.',
     compAndroidTitle: 'Android development',
     compAndroidDesc: 'Building, packaging, and publishing Android applications and games on Google Play.',
-    compAndroidEvidence: '4 products published on Google Play and 2 currently in development.',
+    compAndroidEvidence: '4 products published on Google Play and 1 currently in development.',
     compWebTitle: 'Web development',
     compWebDesc:
       'Responsive interfaces, modular component architecture, multilingual support, light/dark themes, and automated static deployment.',
