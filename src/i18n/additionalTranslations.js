@@ -122,6 +122,9 @@ export const additionalTranslations = {
     projects: 'PORTAFOLIO DE PROYECTOS',
     accounting: 'AUTOMATIZACIÓN DE PROCESOS',
     accountingTitle: 'Automatización contable y rutinas con Python',
+    accountingLgpdTitle: 'Demostraciones restringidas por confidencialidad (LGPD)',
+    accountingLgpdMessage:
+      'Las demostraciones no pueden divulgarse públicamente por contener datos sensibles protegidos por la LGPD.',
     github: 'PROYECTOS WEB EN GITHUB',
     githubTitle: 'Aplicaciones y sitios creados en GitHub',
     emptyShowcase: 'Aún no hay demostraciones registradas.',
@@ -242,6 +245,9 @@ export const additionalTranslations = {
     readings: 'PUBLIKATIONEN',
     projects: 'PROJEKTPORTFOLIO',
     emptyShowcase: 'Noch keine Demonstration eingetragen.',
+    accountingLgpdTitle: 'Demonstrationen aus Datenschutzgründen nicht öffentlich (LGPD)',
+    accountingLgpdMessage:
+      'Die Demonstrationen können nicht öffentlich gezeigt werden, da sie sensible Daten enthalten, die der LGPD unterliegen.',
     addProjects: 'Reale Projekte eintragen in',
     nothing: 'Nichts gefunden',
     aboutPortal: 'Über den Entwickler',
@@ -356,6 +362,9 @@ export const additionalTranslations = {
     readings: 'PUBLICATIONS',
     projects: 'PORTFOLIO DE PROJETS',
     emptyShowcase: 'Aucune démonstration ajoutée pour le moment.',
+    accountingLgpdTitle: 'Démonstrations non diffusées pour confidentialité (LGPD)',
+    accountingLgpdMessage:
+      'Les démonstrations ne peuvent pas être divulguées publiquement car elles contiennent des données sensibles protégées par la LGPD.',
     addProjects: 'Ajoutez des projets réels dans',
     nothing: 'Aucun résultat',
     aboutPortal: 'À propos du professionnel',
@@ -470,6 +479,9 @@ export const additionalTranslations = {
     readings: 'ПУБЛИКАЦИИ',
     projects: 'ПОРТФОЛИО ПРОЕКТОВ',
     emptyShowcase: 'Демонстрации пока не добавлены.',
+    accountingLgpdTitle: 'Демонстрации ограничены по требованиям конфиденциальности (LGPD)',
+    accountingLgpdMessage:
+      'Демонстрации не могут быть опубликованы, так как содержат конфиденциальные данные, защищённые LGPD.',
     addProjects: 'Добавьте реальные проекты в',
     nothing: 'Ничего не найдено',
     aboutPortal: 'О специалисте',

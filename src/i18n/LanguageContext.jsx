@@ -256,7 +256,10 @@ const translations = {
     accounting: 'AUTOMAÇÃO DE PROCESSOS',
     accountingTitle: 'Automações contábeis e rotinas com Python',
     accountingDescription:
-      'Espaço reservado para estudos de caso e demonstrações práticas de automação de dados, documentos e rotinas.',
+      'Soluções desenvolvidas em Python para automação de dados, documentos e rotinas contábeis.',
+    accountingLgpdTitle: 'Demonstrações restritas por confidencialidade (LGPD)',
+    accountingLgpdMessage:
+      'As demonstrações não podem ser divulgadas publicamente por conterem dados sensíveis protegidos pela LGPD.',
     github: 'PROJETOS WEB & REPOSITÓRIOS',
     githubTitle: 'Aplicações e sites demonstrativos no GitHub',
     githubDescription:
@@ -542,7 +545,10 @@ const translations = {
     accounting: 'PROCESS AUTOMATION',
     accountingTitle: 'Accounting & workflow automation with Python',
     accountingDescription:
-      'Dedicated area prepared for real demonstrations and case studies of data, document, and administrative automations.',
+      'Python solutions built to automate data processing, documents, and accounting workflows.',
+    accountingLgpdTitle: 'Demonstrations restricted due to data privacy (LGPD)',
+    accountingLgpdMessage:
+      'Demonstrations cannot be publicly disclosed because they involve sensitive data protected under the LGPD.',
     github: 'WEB PROJECTS & REPOSITORIES',
     githubTitle: 'Web applications & demos on GitHub',
     githubDescription:

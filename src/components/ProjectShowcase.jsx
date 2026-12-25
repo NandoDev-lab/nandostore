@@ -5,7 +5,16 @@ import { getProjectStage, getStageLabelKey } from '../utils/catalog'
 // Recebe listas de demonstrações técnicas de src/data/projects.js.
 // Mantém o estado vazio orientativo até existirem projetos reais cadastrados;
 // quando preenchida, cada entrada também pode abrir seu estudo de caso via `onOpen`.
-export default function ProjectShowcase({ eyebrow, title, description, projects, icon, onOpen }) {
+export default function ProjectShowcase({
+  eyebrow,
+  title,
+  description,
+  projects,
+  icon,
+  onOpen,
+  emptyTitle,
+  emptyMessage,
+}) {
   const { t } = useLanguage()
 
   return (
@@ -60,9 +69,13 @@ export default function ProjectShowcase({ eyebrow, title, description, projects,
         </div>
       ) : (
         <div className="showcase-empty">
-          <strong>{t('emptyShowcase')}</strong>
+          <strong>{emptyTitle || t('emptyShowcase')}</strong>
           <span>
-            {t('addProjects')} <code>src/data/projects.js</code>.
+            {emptyMessage || (
+              <>
+                {t('addProjects')} <code>src/data/projects.js</code>.
+              </>
+            )}
           </span>
         </div>
       )}
